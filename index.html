@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta 3D</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: black;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+/* CORAZONES */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* CONTENEDOR 3D */
+.scene {
+    perspective: 1000px;
+    z-index: 2;
+}
+
+/* SOBRE */
+.envelope {
+    width: 280px;
+    height: 180px;
+    position: relative;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    overflow: hidden; /* 🔥 CLAVE: oculta la carta al inicio */
+}
+
+/* BASE */
+.base {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    border: 2px solid #ff4d6d;
+}
+
+/* TAPA */
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff4d6d;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s;
+    backface-visibility: hidden;
+}
+
+/* CARTA */
+.letter {
+    position: absolute;
+    width: 240px;
+    min-height: 150px;
+    background: #eaeaea;
+    top: 15px;
+    left: 20px;
+    padding: 15px;
+    box-sizing: border-box;
+    text-align: center;
+    transform: translateY(120%) rotateX(10deg);
+    transition: all 0.8s;
+    z-index: 1;
+}
+
+/* TEXTO */
+.title {
+    color: #c1121f;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.text {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* ANIMACIÓN ABRIR */
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.open .letter {
+    transform: translateY(-105%) rotateX(0deg); /* 🔥 sale perfecto */
+    z-index: 3;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="scene">
+    <div class="envelope" id="envelope" onclick="toggleEnvelope()">
+        <div class="base"></div>
+        <div class="flap"></div>
+
+        <div class="letter">
+            <div class="title">Para: MALU ✨</div>
+            <div class="text">
+                GRACIAS POR TU AMISTAD!<br>
+                ERES UNA MUY LINDA PERSONA!<br>
+                I MISS YOU 💖
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleEnvelope() {
+    document.getElementById("envelope").classList.toggle("open");
+}
+
+/* MUCHOS CORAZONES */
+const container = document.querySelector('.hearts');
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+
+    const hearts = ["❤","💖","💗","💘"];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 4 + 3) + "s";
+
+    container.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+/* MÁS INTENSIDAD */
+setInterval(createHeart, 120);
+</script>
+
+</body>
+</html>
